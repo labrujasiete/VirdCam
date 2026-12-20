@@ -1,0 +1,9 @@
+# Se usa la versión "contrib" 4.x de OpenCV: mediapipe la necesita y la 5.x no
+# abre las webcams por número con DirectShow.
+opencv-contrib-python>=4.8,<5
+numpy>=1.26
+pyvirtualcam>=0.12
+pygrabber>=0.2
+mediapipe>=0.10.14
+PySide6-Essentials>=6.6
+cv2-enumerate-cameras>=1.1

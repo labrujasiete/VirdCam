@@ -1,0 +1,16 @@
+# Entorno y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+
+# Datos personales y archivos que crea la app
+config.json
+presets.json
+virdcam.log
+capturas/
+fondos/*
+!fondos/.gitkeep
+
+# Editores
+.vscode/
+.idea/
