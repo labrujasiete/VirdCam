@@ -19,9 +19,11 @@ from PySide6.QtGui import QImage
 from camara import Captura, ErrorCamara
 from effects import EFECTOS
 
-CARPETA = Path(__file__).resolve().parent
-ARCHIVO_CONFIG = CARPETA / "config.json"
-CARPETA_CAPTURAS = CARPETA / "capturas"
+from rutas import DATOS, RECURSOS
+
+CARPETA = RECURSOS          # ícono y recursos de solo lectura
+ARCHIVO_CONFIG = DATOS / "config.json"
+CARPETA_CAPTURAS = DATOS / "capturas"
 
 AJUSTES_POR_DEFECTO = {
     "camara": None,          # nombre del dispositivo; None = primera webcam real

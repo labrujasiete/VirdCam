@@ -14,3 +14,7 @@ fondos/*
 # Editores
 .vscode/
 .idea/
+
+# Empaquetado (PyInstaller)
+dist/
+build/

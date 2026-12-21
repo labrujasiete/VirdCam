@@ -15,9 +15,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-CARPETA = Path(__file__).resolve().parent
-CARPETA_MODELOS = CARPETA / "modelos"
-CARPETA_FONDOS = CARPETA / "fondos"
+from rutas import DATOS, RECURSOS
+
+CARPETA = DATOS
+CARPETA_MODELOS = RECURSOS / "modelos"
+CARPETA_FONDOS = DATOS / "fondos"
 URL_MODELOS = "https://storage.googleapis.com/mediapipe-models/image_segmenter/{0}/float16/latest/{0}.tflite"
 EXTENSIONES = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 

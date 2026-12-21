@@ -8,12 +8,12 @@ usa el fondo virtual, también recuerda qué imagen de fondo tenía.
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from effects import EFECTOS
 
-CARPETA = Path(__file__).resolve().parent
-ARCHIVO_PRESETS = CARPETA / "presets.json"
+from rutas import DATOS
+
+ARCHIVO_PRESETS = DATOS / "presets.json"
 _TECLAS = {ef.tecla for ef in EFECTOS}
 
 

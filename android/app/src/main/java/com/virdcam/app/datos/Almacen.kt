@@ -17,7 +17,6 @@ data class Ajustes(
     val estabilizacion: Boolean = true,
     val espejoFrontal: Boolean = true,   // voltea solo la vista previa con la cámara frontal
     val cuadricula: Boolean = false,
-    val sonido: Boolean = true,
     val volumenDispara: Boolean = true,
     val grabarAudio: Boolean = true,
     val videoAlta: Boolean = true,
@@ -83,7 +82,6 @@ class Almacen(context: Context) {
             estabilizacion = j.optBoolean("estabilizacion", d.estabilizacion),
             espejoFrontal = j.optBoolean("espejoFrontal", d.espejoFrontal),
             cuadricula = j.optBoolean("cuadricula", d.cuadricula),
-            sonido = j.optBoolean("sonido", d.sonido),
             volumenDispara = j.optBoolean("volumenDispara", d.volumenDispara),
             grabarAudio = j.optBoolean("grabarAudio", d.grabarAudio),
             videoAlta = j.optBoolean("videoAlta", d.videoAlta),
@@ -105,7 +103,6 @@ class Almacen(context: Context) {
             .put("estabilizacion", a.estabilizacion)
             .put("espejoFrontal", a.espejoFrontal)
             .put("cuadricula", a.cuadricula)
-            .put("sonido", a.sonido)
             .put("volumenDispara", a.volumenDispara)
             .put("grabarAudio", a.grabarAudio)
             .put("videoAlta", a.videoAlta)

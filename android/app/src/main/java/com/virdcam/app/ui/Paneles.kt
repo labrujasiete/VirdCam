@@ -94,7 +94,7 @@ val SECCIONES = listOf(
     Seccion("Efectos", "Combina filtros y ajusta su intensidad", Icons.Filled.AutoAwesome),
     Seccion("Fondo", "Desenfoca o reemplaza lo que está detrás de ti", Icons.Filled.Wallpaper),
     Seccion("Cámara", "Lente, calidad y exposición", Icons.Filled.PhotoCamera),
-    Seccion("Ajustes", "Captura, sonido y vista previa", Icons.Filled.Tune),
+    Seccion("Ajustes", "Captura, video y vista previa", Icons.Filled.Tune),
 )
 
 /** Contenido de una sección del panel. [columna] es el ancho mínimo de cada columna de tarjetas. */
@@ -549,7 +549,6 @@ fun PanelAjustes(vm: VirdViewModel, modifier: Modifier) {
             FilaInterruptor("Botones de volumen para disparar", "Toman la foto o empiezan/detienen la grabación", a.volumenDispara) { v ->
                 vm.cambiarAjustes { it.copy(volumenDispara = v) }
             }
-            FilaInterruptor("Sonido del obturador", null, a.sonido) { v -> vm.cambiarAjustes { it.copy(sonido = v) } }
         }
         Tarjeta(titulo = "Video") {
             FilaInterruptor(
@@ -588,7 +587,7 @@ fun PanelAjustes(vm: VirdViewModel, modifier: Modifier) {
             Text("Con un teclado conectado (tablets) funcionan los mismos atajos que en la versión de escritorio.", color = C.texto2, fontSize = 13.sp)
             OutlinedButton(onClick = { atajos = true }, shape = RoundedCornerShape(10.dp)) { Text("Ver atajos de teclado") }
         }
-        Text("VirdCam para Android 1.0", color = C.texto3, fontSize = 12.sp, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
+        Text("VirdCam para Android 1.1", color = C.texto3, fontSize = 12.sp, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
         Spacer(Modifier.height(8.dp))
     }
     if (atajos) DialogoAtajos { atajos = false }

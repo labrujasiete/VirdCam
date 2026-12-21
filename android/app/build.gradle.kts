@@ -12,8 +12,8 @@ android {
         applicationId = "com.virdcam.app"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         // Teléfonos y tablets reales (ARM). Agrega "x86_64" si necesitas probar en un emulador.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }

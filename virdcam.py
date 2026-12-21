@@ -12,17 +12,57 @@ import argparse
 import os
 import sys
 import traceback
-from pathlib import Path
 
-CARPETA = Path(__file__).resolve().parent
+from rutas import DATOS
 
 
 def _registro_si_no_hay_consola() -> None:
     """Con pythonw no hay consola: los mensajes van a virdcam.log."""
     if sys.stdout is None or sys.stderr is None:
-        archivo = open(CARPETA / "virdcam.log", "w", encoding="utf-8", buffering=1)  # noqa: SIM115
+        archivo = open(DATOS / "virdcam.log", "w", encoding="utf-8", buffering=1)  # noqa: SIM115
         sys.stdout = sys.stdout or archivo
         sys.stderr = sys.stderr or archivo
+
+
+def _probar_qt() -> str:
+    from PySide6.QtGui import QIcon
+    from PySide6.QtWidgets import QApplication
+
+    from rutas import RECURSOS
+    app = QApplication.instance() or QApplication(sys.argv[:1])
+    icono = QIcon(str(RECURSOS / "virdcam.ico"))
+    if icono.isNull():
+        raise RuntimeError("no se encontró virdcam.ico")
+    return f"plataforma {app.platformName()}"
+
+
+def _probar() -> int:
+    """Carga cada pieza sin abrir la webcam. Sirve para revisar la versión .exe."""
+    import numpy as np
+    errores = 0
+    pruebas = [
+        ("OpenCV", lambda: __import__("cv2").__version__),
+        ("Qt", _probar_qt),
+        ("Cámara virtual", lambda: __import__("pyvirtualcam").__version__),
+        ("Lista de cámaras", lambda: f"{len(__import__('camara').nombres_camaras())} encontradas"),
+    ]
+
+    def segmentar() -> str:
+        import fondos
+        m = fondos._segmentador.mascara(np.zeros((720, 1280, 3), np.uint8))
+        if m is None:
+            raise RuntimeError(fondos._segmentador._fallo or "sin máscara")
+        return f"máscara {m.shape[1]}×{m.shape[0]}"
+
+    pruebas.append(("Silueta (MediaPipe)", segmentar))
+    for nombre, prueba in pruebas:
+        try:
+            print(f"  OK     {nombre}: {prueba()}")
+        except Exception as e:  # noqa: BLE001
+            errores += 1
+            print(f"  FALLA  {nombre}: {e}")
+    print("Todo bien." if not errores else f"{errores} pruebas fallaron.")
+    return 1 if errores else 0
 
 
 def main() -> int:
@@ -35,8 +75,12 @@ def main() -> int:
     parser.add_argument("--alto", type=int, default=None)
     parser.add_argument("--fps", type=int, default=None)
     parser.add_argument("--listar", action="store_true", help="mostrar cámaras disponibles y salir")
+    parser.add_argument("--probar", action="store_true", help="revisar que todo cargue (sin abrir la cámara) y salir")
     parser.add_argument("--sin-virtual", action="store_true", help="no enviar a la cámara virtual")
     opciones = parser.parse_args()
+
+    if opciones.probar:
+        return _probar()
 
     if opciones.listar:
         from camara import es_virtual, nombres_camaras

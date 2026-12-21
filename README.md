@@ -5,7 +5,7 @@
 **Tu cámara con efectos en tiempo real: en la PC para transmitir y en Android para fotos y video.**
 
 [![Descargar APK](https://img.shields.io/badge/Android-Descargar_APK-7C5CFF?style=for-the-badge&logo=android&logoColor=white)](https://github.com/labrujasiete/VirdCam/releases/latest/download/VirdCam.apk)
-[![Windows](https://img.shields.io/badge/Windows-Python_3.10+-22C3E6?style=for-the-badge&logo=windows&logoColor=white)](#-escritorio-windows)
+[![Descargar para Windows](https://img.shields.io/badge/Windows-Descargar_.exe-22C3E6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/labrujasiete/VirdCam/releases/latest/download/VirdCam-Windows.zip)
 
 ![VirdCam en escritorio con los efectos Espejo, Fondo borroso, Térmica, Solarizado, Posterizado, Caricatura y Pixelado](docs/escritorio.png)
 
@@ -21,6 +21,7 @@ VirdCam toma la imagen de tu cámara, le aplica efectos en tiempo real y la mand
 
 | | 🖥️ Escritorio (Windows) | 📱 Android (teléfono y tablet) |
 |---|---|---|
+| **Descarga** | [VirdCam-Windows.zip](https://github.com/labrujasiete/VirdCam/releases/latest/download/VirdCam-Windows.zip) (.exe) | [VirdCam.apk](https://github.com/labrujasiete/VirdCam/releases/latest/download/VirdCam.apk) |
 | **Salida** | OBS Virtual Camera → OBS, TikTok LIVE Studio, Discord, Zoom… | Fotos y video MP4 en tu galería |
 | **Efectos** | 20, combinables y con intensidad | Los mismos 20, en la GPU |
 | **Fondo borroso / virtual** | ✅ MediaPipe | ✅ MediaPipe (mismos modelos, sin internet) |
@@ -81,14 +82,30 @@ Detalles técnicos y cómo compilarla: **[android/README.md](android/README.md)*
 
 ## 🖥️ Escritorio (Windows)
 
-### Requisitos
+### Instalar (.exe, sin Python)
 
-- Windows con **Python 3.10** o más nuevo
-- **OBS Studio** instalado (trae el driver «OBS Virtual Camera» que usa VirdCam)
+1. Instala **[OBS Studio](https://obsproject.com/)**: trae el driver «OBS Virtual Camera» que usa VirdCam.
+2. Descarga **[VirdCam-Windows.zip](https://github.com/labrujasiete/VirdCam/releases/latest/download/VirdCam-Windows.zip)** (145 MB) y descomprímelo donde quieras (por ejemplo en `Documentos`).
+3. Abre **`VirdCam\VirdCam.exe`**. Si Windows SmartScreen avisa, pulsa *Más información → Ejecutar de todas formas* (la app no está firmada).
 
-### Abrir
+Es portable: tu configuración, presets, capturas y fondos se guardan junto a `VirdCam.exe`, así que puedes llevarte la carpeta completa a otra PC. Si la pones en una carpeta protegida (como *Archivos de programa*), se guardan en `%LOCALAPPDATA%\VirdCam`.
 
-Doble clic en **`iniciar.bat`**. La primera vez crea el entorno `.venv` e instala las dependencias.
+> ¿Algo no funciona? Ejecuta `VirdCam.exe --probar` desde una terminal: revisa OpenCV, Qt, la cámara virtual y el modelo de silueta sin abrir la webcam.
+
+### Desde el código
+
+Con **Python 3.10** o más nuevo, doble clic en **`iniciar.bat`**. La primera vez crea el entorno `.venv` e instala las dependencias.
+
+Para generar el .exe tú mismo:
+
+```
+.venv\Scripts\python -m pip install pyinstaller
+.venv\Scripts\python -m PyInstaller virdcam.spec --noconfirm
+```
+
+Queda en `dist\VirdCam\`.
+
+### La ventana
 
 ```
 ┌──────┬──────────────────┬───────────────────────────────────────┐
@@ -144,6 +161,7 @@ En `effects.py`, escribe una función que reciba `(frame, s)` (imagen BGR e inte
 ```
 VirdCam/
 ├── virdcam.py, interfaz.py, …   App de escritorio (Python + PySide6 + OpenCV)
+├── virdcam.spec                  Empaquetado del .exe (PyInstaller)
 ├── effects.py, fondos.py         Efectos y fondos (CPU)
 ├── modelos/                      Modelos de silueta de MediaPipe
 └── android/                      App de Android (Kotlin + CameraX + OpenGL ES + Compose)

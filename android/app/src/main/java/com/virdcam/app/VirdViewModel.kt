@@ -45,11 +45,18 @@ class VirdViewModel(app: Application) : AndroidViewModel(app) {
 
     val motor = Motor(contexto)
     val camara = Camara(contexto, motor)
-    private val sonidos = MediaActionSound().apply {
-        load(MediaActionSound.SHUTTER_CLICK)
-        load(MediaActionSound.START_VIDEO_RECORDING)
-        load(MediaActionSound.STOP_VIDEO_RECORDING)
-    }
+    /**
+     * Sin sonido de obturador. Solo suena donde la ley lo exige (Japón, Corea…), que
+     * Android informa desde la versión 13.
+     */
+    private val sonidos: MediaActionSound? =
+        if (android.os.Build.VERSION.SDK_INT >= 33 && MediaActionSound.mustPlayShutterSound()) {
+            MediaActionSound().apply {
+                load(MediaActionSound.SHUTTER_CLICK)
+                load(MediaActionSound.START_VIDEO_RECORDING)
+                load(MediaActionSound.STOP_VIDEO_RECORDING)
+            }
+        } else null
 
     // ---- Estado observable por la interfaz -----------------------------------
 
@@ -417,7 +424,7 @@ class VirdViewModel(app: Application) : AndroidViewModel(app) {
                 camara.linterna(true)
                 delay(700)
             }
-            if (ajustes.sonido) sonidos.play(MediaActionSound.SHUTTER_CLICK)
+            sonidos?.play(MediaActionSound.SHUTTER_CLICK)
             destello++
             motor.tomarFoto { volteada -> guardarFoto(volteada) }
             if (conFlash) {
@@ -455,7 +462,7 @@ class VirdViewModel(app: Application) : AndroidViewModel(app) {
         pausado = false
         duracionMs = 0
         aplicarLinterna()
-        if (ajustes.sonido) sonidos.play(MediaActionSound.START_VIDEO_RECORDING)
+        sonidos?.play(MediaActionSound.START_VIDEO_RECORDING)
         motor.iniciarGrabacion(
             crear = { w, h, vertical ->
                 val factor = if (ajustes.videoAlta) 0.2f else 0.1f
@@ -490,7 +497,7 @@ class VirdViewModel(app: Application) : AndroidViewModel(app) {
         grabando = false
         pausado = false
         aplicarLinterna()
-        if (ajustes.sonido) sonidos.play(MediaActionSound.STOP_VIDEO_RECORDING)
+        sonidos?.play(MediaActionSound.STOP_VIDEO_RECORDING)
         motor.terminarGrabacion { g ->
             grabador = null
             viewModelScope.launch(Dispatchers.IO) {
@@ -534,6 +541,6 @@ class VirdViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         motor.liberar()
-        sonidos.release()
+        sonidos?.release()
     }
 }
